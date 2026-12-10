@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kristian Jiménez — Desarrollador Web Full Stack</title>
+  <meta name="description" content="Portafolio de Kristian Jiménez, Desarrollador Web Full Stack. React, Next.js, TypeScript, PHP/Laravel, Python y Supabase." />
+  <meta property="og:title" content="Kristian Jiménez — Desarrollador Web Full Stack" />
+  <meta property="og:description" content="Proyectos reales en producción: DOMESA Web, Portal Operativo, Arma tu PC y VeneFlow SaaS." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap');
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #fafafa;
+      color: #111113;
+    }
+    .mono { font-family: 'JetBrains Mono', monospace; }
+
+    /* Barra de progreso superior */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+      background: #2563eb; z-index: 60; transition: width 0.1s linear;
+    }
+
+    /* Animaciones de aparición suaves al hacer scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cinta continua de stack */
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marquee 26s linear infinite;
+    }
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Hover suave en capturas de proyectos */
+    .project-card:hover .project-shot {
+      transform: scale(1.03);
+    }
+    .project-shot {
+      transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
+
+  <div id="scroll-progress"></div>
+
+  <!-- NAVBAR FLOTANTE -->
+  <header class="sticky top-0 z-50 bg-[#fafafa]/85 backdrop-blur-md border-b border-neutral-200/80">
+    <div class="max-w-5xl mx-auto px-5 py-3.5 flex items-center justify-between">
+      <a href="#" class="font-bold text-sm sm:text-base tracking-tight text-neutral-900 flex items-center gap-2.5">
+        <span class="w-7 h-7 rounded-lg bg-neutral-900 text-white flex items-center justify-center mono text-xs font-bold">KJ</span>
+        <span>Kristian Jiménez</span>
+      </a>
+      <nav class="flex items-center gap-5 text-xs sm:text-sm font-medium text-neutral-600">
+        <a href="#proyectos" class="hover:text-neutral-900 transition hidden sm:inline">Proyectos</a>
+        <a href="#experiencia" class="hover:text-neutral-900 transition hidden sm:inline">Experiencia</a>
+        <a href="#educacion" class="hover:text-neutral-900 transition hidden sm:inline">Formación</a>
+        <a href="#contacto" class="bg-neutral-900 hover:bg-blue-600 text-white font-semibold px-4 py-2 rounded-lg text-xs transition">
+          Contacto
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5">
+
+    <!-- HERO EDITORIAL -->
+    <section class="pt-14 pb-16 sm:pt-20 sm:pb-20">
+      <div class="reveal visible inline-flex items-center gap-2 bg-white border border-neutral-200 shadow-xs text-neutral-700 text-xs font-medium px-3.5 py-1.5 rounded-full mb-7">
+        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        Disponible para posiciones Full Stack remotas o en Caracas
+      </div>
+
+      <h1 class="reveal visible text-4xl sm:text-6xl font-extrabold tracking-tight text-neutral-900 leading-[1.08] mb-6 max-w-3xl">
+        Desarrollador Web Full Stack construyendo software en producción.
+      </h1>
+
+      <p class="reveal visible text-neutral-600 text-base sm:text-lg max-w-2xl leading-relaxed mb-9">
+        Soy <strong class="text-neutral-900 font-semibold">Kristian Jiménez</strong>, T.S.U. en Informática en Caracas (tesis aprobada con 100/100) y próximo estudiante de Ingeniería en Informática. Desarrollo aplicaciones web rápidas, escalables y orientadas a negocio con <span class="text-neutral-900 font-medium">Next.js, React, TypeScript, Laravel, Python y Supabase</span>.
+      </p>
+
+      <div class="reveal visible flex flex-wrap items-center gap-3">
+        <a href="#proyectos" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-5 py-3 rounded-xl text-sm transition shadow-sm flex items-center gap-2">
+          Ver proyectos en vivo <i class="fa-solid fa-arrow-down text-xs"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/kristianjc/" target="_blank" class="bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-800 font-semibold px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+          <i class="fa-brands fa-linkedin text-blue-600 text-base"></i> LinkedIn
+        </a>
+        <a href="https://github.com/kristianjimenez" target="_blank" class="bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-800 font-semibold px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+          <i class="fa-brands fa-github text-neutral-900 text-base"></i> GitHub
+        </a>
+        <button onclick="copyEmail()" class="bg-white hover:bg-neutral-100 border border-neutral-300 text-neutral-800 font-medium px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+          <i class="fa-regular fa-copy text-neutral-500"></i>
+          <span id="email-btn-text">kristianworkings@gmail.com</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- CINTA CONTINUA DE STACK TÉCNICO -->
+    <section class="py-5 border-y border-neutral-200 overflow-hidden mb-16">
+      <div class="marquee-track flex items-center gap-8 text-sm font-semibold text-neutral-500 mono">
+        <span>Next.js</span><span>•</span>
+        <span>React</span><span>•</span>
+        <span>TypeScript</span><span>•</span>
+        <span>JavaScript</span><span>•</span>
+        <span>PHP & Laravel</span><span>•</span>
+        <span>Python</span><span>•</span>
+        <span>Supabase</span><span>•</span>
+        <span>PostgreSQL</span><span>•</span>
+        <span>Tailwind CSS</span><span>•</span>
+        <span>Git & Vercel</span><span>•</span>
+        <!-- Duplicado para loop continuo -->
+        <span>Next.js</span><span>•</span>
+        <span>React</span><span>•</span>
+        <span>TypeScript</span><span>•</span>
+        <span>JavaScript</span><span>•</span>
+        <span>PHP & Laravel</span><span>•</span>
+        <span>Python</span><span>•</span>
+        <span>Supabase</span><span>•</span>
+        <span>PostgreSQL</span><span>•</span>
+        <span>Tailwind CSS</span><span>•</span>
+        <span>Git & Vercel</span><span>•</span>
+      </div>
+    </section>
+
+    <!-- PROYECTOS REALES CON CAPTURAS -->
+    <section id="proyectos" class="pb-20">
+      <div class="reveal flex flex-wrap items-end justify-between gap-4 mb-10">
+        <div>
+          <span class="mono text-xs font-semibold uppercase tracking-widest text-blue-600">Trabajo reciente</span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 mt-1">Proyectos en Producción y Demos</h2>
+        </div>
+        <p class="text-sm text-neutral-500 max-w-sm">Aplicaciones reales desplegadas en la nube que puedes abrir y probar ahora mismo.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
+
+        <!-- Proyecto 1: DOMESA Web -->
+        <article class="reveal project-card bg-white border border-neutral-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition">
+          <div>
+            <div class="bg-neutral-100 border-b border-neutral-200 overflow-hidden aspect-16/10">
+              <img src="assets/domesa_web.png" alt="Sitio Web Corporativo DOMESA" class="project-shot w-full h-full object-cover object-top" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="mono text-[11px] font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">EMPRESARIAL · DOMESA</span>
+                <span class="text-xs text-neutral-400">2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-neutral-900 mb-2">Sitio Web Corporativo — DOMESA</h3>
+              <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+                Rediseño completo de la plataforma web corporativa para una de las principales empresas de envíos de Venezuela, integrando rastreo, tarifas, oficinas, solicitud de recolecta y asistente interactivo.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] mono text-neutral-600">
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Next.js</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">React</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">TypeScript</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Tailwind CSS</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="https://domesaweb.vercel.app/" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-blue-600 text-white font-semibold text-xs py-3 rounded-xl transition">
+              Abrir sitio en vivo <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Proyecto 2: Arma tu PC -->
+        <article class="reveal project-card bg-white border border-neutral-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition">
+          <div>
+            <div class="bg-neutral-100 border-b border-neutral-200 overflow-hidden aspect-16/10">
+              <img src="assets/arma_tu_pc.png" alt="Arma tu PC Twenty Seven Tech" class="project-shot w-full h-full object-cover object-top" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="mono text-[11px] font-semibold text-rose-700 bg-rose-50 px-2.5 py-0.5 rounded-md">E-COMMERCE · CONFIGURADOR</span>
+                <span class="text-xs text-neutral-400">2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-neutral-900 mb-2">Arma tu PC — Twenty Seven Tech</h3>
+              <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+                Plataforma e-commerce y configurador interactivo de computadoras con validación automática de compatibilidad entre procesador, tarjeta madre, RAM, GPU y fuente, con envío directo de pedido por WhatsApp.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] mono text-neutral-600">
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">React</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">TypeScript</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Validación lógica</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">UI Dark</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 flex gap-2.5">
+            <a href="https://arma-tu-pc-twenty-seven-tech.vercel.app/" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-blue-600 text-white font-semibold text-xs py-3 rounded-xl transition">
+              Abrir en vivo <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+            <a href="https://github.com/kristianjimenez/-Arma-tu-PC---Twenty-Seven-Tech" target="_blank" class="inline-flex items-center justify-center gap-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold text-xs px-4 py-3 rounded-xl transition">
+              <i class="fa-brands fa-github"></i> Código
+            </a>
+          </div>
+        </article>
+
+        <!-- Proyecto 3: DOMESA Recolecta / Seguimiento -->
+        <article class="reveal project-card bg-white border border-neutral-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition">
+          <div>
+            <div class="bg-neutral-100 border-b border-neutral-200 overflow-hidden aspect-16/10">
+              <img src="assets/domesa_portal.png" alt="Portal Operativo DOMESA Recolecta" class="project-shot w-full h-full object-cover object-top" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="mono text-[11px] font-semibold text-sky-700 bg-sky-50 px-2.5 py-0.5 rounded-md">PORTAL LOGÍSTICO · DOMESA</span>
+                <span class="text-xs text-neutral-400">2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-neutral-900 mb-2">Portal de Recolecta y Seguimiento</h3>
+              <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+                Sistema web operativo interno con acceso por roles (agentes regionales y supervisores) para gestionar operaciones logísticas y seguimiento de recolectas a nivel nacional.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] mono text-neutral-600">
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Next.js</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Auth por Roles</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Full Stack</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6">
+            <a href="https://domesa-app-seguimiento-chi.vercel.app/" target="_blank" class="w-full inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-blue-600 text-white font-semibold text-xs py-3 rounded-xl transition">
+              Abrir prototipo en vivo <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- Proyecto 4: VeneFlow -->
+        <article class="reveal project-card bg-white border border-neutral-200 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:shadow-md transition">
+          <div>
+            <div class="bg-neutral-100 border-b border-neutral-200 overflow-hidden aspect-16/10">
+              <img src="assets/veneflow_app.png" alt="VeneFlow Catálogo Multimoneda" class="project-shot w-full h-full object-cover object-top" />
+            </div>
+            <div class="p-6">
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="mono text-[11px] font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">SAAS · E-COMMERCE</span>
+                <span class="text-xs text-neutral-400">2026</span>
+              </div>
+              <h3 class="text-lg font-bold text-neutral-900 mb-2">VeneFlow — Catálogo Multimoneda</h3>
+              <p class="text-sm text-neutral-600 leading-relaxed mb-4">
+                Aplicación web de ventas con consumo de API cambiaria en tiempo real, lectura OCR de comprobantes en navegador, inventario dinámico y panel administrativo conectado a PostgreSQL en Supabase.
+              </p>
+              <div class="flex flex-wrap gap-1.5 text-[11px] mono text-neutral-600">
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">JavaScript</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Supabase REST</span>
+                <span class="bg-neutral-100 px-2.5 py-1 rounded-md">Tesseract OCR</span>
+              </div>
+            </div>
+          </div>
+          <div class="px-6 pb-6 flex gap-2.5">
+            <a href="https://veneflow.vercel.app/" target="_blank" class="flex-1 inline-flex items-center justify-center gap-2 bg-neutral-900 hover:bg-blue-600 text-white font-semibold text-xs py-3 rounded-xl transition">
+              Abrir demo en vivo <i class="fa-solid fa-arrow-up-right-from-square text-[11px]"></i>
+            </a>
+            <a href="https://github.com/kristianjimenez/veneflow" target="_blank" class="inline-flex items-center justify-center gap-1.5 bg-neutral-100 hover:bg-neutral-200 text-neutral-800 font-semibold text-xs px-4 py-3 rounded-xl transition">
+              <i class="fa-brands fa-github"></i> Código
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- EXPERIENCIA -->
+    <section id="experiencia" class="py-16 border-t border-neutral-200">
+      <div class="reveal mb-10">
+        <span class="mono text-xs font-semibold uppercase tracking-widest text-blue-600">Trayectoria</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 mt-1">Experiencia Laboral</h2>
+      </div>
+
+      <div class="space-y-6">
+        <div class="reveal bg-white border border-neutral-200 rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-neutral-900">Desarrollador Web (Pasantías Profesionales)</h3>
+              <p class="text-sm font-semibold text-blue-600">DOMESA - Documentos Mercantiles S.A</p>
+            </div>
+            <span class="mono text-xs font-semibold bg-neutral-100 text-neutral-700 px-3 py-1 rounded-lg">Oct 2026 – Nov 2026 · Caracas</span>
+          </div>
+          <ul class="text-sm text-neutral-600 space-y-2 leading-relaxed">
+            <li>• Desarrollo completo de aplicación tipo portal web operativo para gestión interna, aprobada para paso a producción.</li>
+            <li>• Diseño e implementación del nuevo sitio web corporativo con módulos de rastreo, tarifas y solicitud de recolecta.</li>
+            <li>• Desarrollo inicial de aplicación web de logística y recolectas multi-sede con control de acceso por roles.</li>
+          </ul>
+        </div>
+
+        <div class="reveal bg-white border border-neutral-200 rounded-2xl p-6 sm:p-7">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div>
+              <h3 class="text-lg font-bold text-neutral-900">Desarrollador Web Full Stack</h3>
+              <p class="text-sm font-semibold text-blue-600">Freelance · Proyectos Independientes</p>
+            </div>
+            <span class="mono text-xs font-semibold bg-neutral-100 text-neutral-700 px-3 py-1 rounded-lg">Ene 2025 – Actualidad · Remoto</span>
+          </div>
+          <ul class="text-sm text-neutral-600 space-y-2 leading-relaxed">
+            <li>• Construcción de aplicaciones web Full Stack utilizando Next.js, React, TypeScript, PHP/Laravel y Python.</li>
+            <li>• Diseño de bases de datos relacionales en Supabase y PostgreSQL, integración de APIs REST y despliegue en Vercel.</li>
+            <li>• Desarrollo de plataformas e-commerce a medida y configuradores interactivos con validación lógica en tiempo real.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORMACIÓN -->
+    <section id="educacion" class="py-16 border-t border-neutral-200">
+      <div class="reveal mb-8">
+        <span class="mono text-xs font-semibold uppercase tracking-widest text-blue-600">Formación Académica</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-neutral-900 mt-1">Educación</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="reveal bg-white border border-neutral-200 rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="mono text-xs font-semibold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-md">TESIS APROBADA 100/100</span>
+            <span class="mono text-xs text-neutral-400">2024 – 2026</span>
+          </div>
+          <h3 class="text-base font-bold text-neutral-900 mt-2">T.S.U. en Informática</h3>
+          <p class="text-sm text-neutral-600 mt-1">Instituto Universitario de Tecnología de Administración Industrial (IUTA) — Pensum completo aprobado.</p>
+        </div>
+
+        <div class="reveal bg-white border border-neutral-200 rounded-2xl p-6">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="mono text-xs font-semibold text-blue-700 bg-blue-50 px-2.5 py-0.5 rounded-md">PRÓXIMO INICIO</span>
+            <span class="mono text-xs text-neutral-400">Enero 2027</span>
+          </div>
+          <h3 class="text-base font-bold text-neutral-900 mt-2">Ingeniería en Informática</h3>
+          <p class="text-sm text-neutral-600 mt-1">Continuidad de estudios universitarios orientada a arquitectura de software y sistemas distribuidos.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto" class="py-16 border-t border-neutral-200 mb-10">
+      <div class="reveal bg-neutral-900 text-white rounded-3xl p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-2">Hablemos de tu próximo proyecto o vacante</h2>
+          <p class="text-sm sm:text-base text-neutral-300 max-w-xl">
+            Disponible para incorporarme de inmediato como Desarrollador Full Stack o Frontend remoto.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="mailto:kristianworkings@gmail.com" class="bg-blue-600 hover:bg-blue-500 text-white font-semibold px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+            <i class="fa-regular fa-envelope"></i> Enviar correo
+          </a>
+          <a href="https://www.linkedin.com/in/kristianjc/" target="_blank" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+            <i class="fa-brands fa-linkedin"></i> LinkedIn
+          </a>
+          <a href="https://github.com/kristianjimenez" target="_blank" class="bg-white/10 hover:bg-white/20 text-white font-semibold px-5 py-3 rounded-xl text-sm transition flex items-center gap-2">
+            <i class="fa-brands fa-github"></i> GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="border-t border-neutral-200 py-8 text-center text-xs text-neutral-500">
+    Kristian Jiménez • Caracas, Venezuela • <a href="mailto:kristianworkings@gmail.com" class="hover:text-neutral-900 underline">kristianworkings@gmail.com</a>
+  </footer>
+
+  <script>
+    // Barra de progreso de scroll
+    window.addEventListener('scroll', () => {
+      const h = document.documentElement;
+      const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+      document.getElementById('scroll-progress').style.width = pct + '%';
+    });
+
+    // Animación reveal al hacer scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Copiar correo al portapapeles
+    function copyEmail() {
+      navigator.clipboard.writeText('kristianworkings@gmail.com');
+      const el = document.getElementById('email-btn-text');
+      el.innerText = '¡Correo copiado!';
+      setTimeout(() => { el.innerText = 'kristianworkings@gmail.com'; }, 2000);
+    }
+  </script>
+</body>
+</html>
